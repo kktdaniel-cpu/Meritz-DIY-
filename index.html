@@ -1,0 +1,400 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);color:var(--color-text-primary)}
+
+.top-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-badge{background:#A32D2D;color:#FCEBEB;font-size:11px;font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.5px}
+.brand-name{font-size:14px;font-weight:500;color:var(--color-text-secondary)}
+.trust-badge{font-size:11px;color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary);padding:3px 10px;border-radius:20px}
+
+.hero-strip{background:#1a1f24;padding:28px 20px 24px;text-align:center}
+.hero-eyebrow{font-size:11px;letter-spacing:1px;color:#9ca3af;margin-bottom:8px}
+.hero-h{font-size:clamp(18px,3.5vw,26px);font-weight:500;color:#f9fafb;line-height:1.35;margin-bottom:8px}
+.hero-h strong{color:#f09595;font-weight:500}
+.hero-sub{font-size:13px;color:#6b7280;max-width:440px;margin:0 auto 16px;line-height:1.6}
+.step-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid #374151;color:#9ca3af;cursor:pointer;transition:all .15s}
+.pill.active{background:#A32D2D;border-color:#A32D2D;color:#FCEBEB}
+
+.page{padding:20px;max-width:800px;margin:0 auto}
+
+.step-heading{font-size:11px;font-weight:500;color:#A32D2D;letter-spacing:.8px;margin-bottom:6px}
+.step-title{font-size:18px;font-weight:500;margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--color-text-secondary);margin-bottom:16px;line-height:1.55}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:24px}
+.prod-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;transition:border .12s;position:relative}
+.prod-card:hover{border-color:#E24B4A}
+.prod-card.sel{border:2px solid #A32D2D}
+.prod-badge{font-size:10px;background:#FCEBEB;color:#791F1F;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.prod-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.prod-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.45;margin-bottom:10px}
+.prod-from{font-size:13px;color:#A32D2D;font-weight:500}
+.sel-dot{position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;background:#A32D2D;display:none;align-items:center;justify-content:center}
+.sel-dot::after{content:'';width:6px;height:3px;border-left:1.5px solid #FCEBEB;border-bottom:1.5px solid #FCEBEB;transform:rotate(-45deg) translate(0.5px,-1px)}
+.prod-card.sel .sel-dot{display:flex}
+
+.sim-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sim-top{background:#1a1f24;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.sim-top-title{font-size:14px;font-weight:500;color:#f9fafb}
+.sim-top-meta{font-size:11px;color:#6b7280;background:#2d3748;padding:3px 10px;border-radius:20px}
+.sim-cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:580px){.sim-cols{grid-template-columns:1fr}}
+
+.sim-left{padding:18px;border-right:0.5px solid var(--color-border-tertiary)}
+@media(max-width:580px){.sim-left{border-right:none;border-bottom:0.5px solid var(--color-border-tertiary)}}
+
+.profile-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.field label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:4px;font-weight:500}
+.field select,.field input[type=number]{width:100%;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:7px 10px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+
+.cov-sec-title{font-size:10px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.8px;margin-bottom:10px}
+.cov-list{display:flex;flex-direction:column;gap:0}
+.cov-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px}
+.cov-row:last-child{border-bottom:none}
+.cov-info{flex:1;min-width:0}
+.cov-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cov-note{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.cov-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cov-amt{font-size:12px;color:var(--color-text-secondary);min-width:56px;text-align:right}
+.tog{position:relative;width:34px;height:18px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-track{position:absolute;inset:0;border-radius:18px;background:var(--color-border-secondary,#ccc);cursor:pointer;transition:background .18s}
+.tog input:checked + .tog-track{background:#A32D2D}
+.tog-knob{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .18s;pointer-events:none}
+.tog input:checked ~ .tog-knob{transform:translateX(16px)}
+.locked .tog-track{cursor:default;background:#D3D1C7}
+
+.sim-right{padding:18px;background:var(--color-background-secondary)}
+.result-block{text-align:center;padding-bottom:16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:14px}
+.result-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.result-num{font-size:38px;font-weight:500;color:#A32D2D;line-height:1;letter-spacing:-1px}
+.result-unit{font-size:13px;color:var(--color-text-secondary);margin-top:3px}
+
+.bk-title{font-size:10px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.8px;margin-bottom:8px}
+.bk-rows{display:flex;flex-direction:column;gap:3px;margin-bottom:14px}
+.bk-r{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);padding:1px 0}
+.bk-r.total{font-size:13px;font-weight:500;color:var(--color-text-primary);border-top:0.5px solid var(--color-border-tertiary);padding-top:6px;margin-top:4px}
+.bk-val{color:var(--color-text-primary)}
+
+.chart-sec{border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;margin-bottom:14px}
+.chart-lbl{font-size:10px;color:var(--color-text-secondary);margin-bottom:6px;line-height:1.4}
+.refund-bars{display:flex;align-items:flex-end;gap:3px;height:48px;margin-bottom:3px}
+.rb{flex:1;border-radius:2px 2px 0 0;background:var(--color-border-tertiary);min-height:2px;transition:height .35s,background .35s}
+.rb.hot{background:#A32D2D}
+.rb-x{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary)}
+.chart-note{font-size:10px;color:var(--color-text-secondary);margin-top:5px;line-height:1.4}
+
+.apply-btn{display:block;width:100%;background:#A32D2D;color:#FCEBEB;border:none;border-radius:6px;padding:11px;font-size:14px;font-weight:500;font-family:var(--font-sans);cursor:pointer;transition:background .12s;margin-top:4px}
+.apply-btn:hover{background:#791F1F}
+.apply-btn:active{transform:scale(.99)}
+
+.disclaimer{font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-top:8px;line-height:1.5}
+
+.faq-sec{margin-top:28px}
+.faq-item{border-bottom:0.5px solid var(--color-border-tertiary)}
+.faq-q{padding:13px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;font-weight:500;gap:12px}
+.faq-icon{font-size:14px;color:var(--color-text-secondary);flex-shrink:0;user-select:none}
+.faq-a{font-size:12px;color:var(--color-text-secondary);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .25s,padding .2s}
+.faq-a.open{max-height:200px;padding-bottom:12px}
+
+.bottom-bar{background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:14px 20px;text-align:center;font-size:11px;color:var(--color-text-tertiary);line-height:1.6;margin-top:28px}
+</style>
+
+<div class="top-bar">
+  <div class="brand">
+    <span class="brand-badge">MERITZ</span>
+    <span class="brand-name">Expat Insurance · DIY Platform</span>
+  </div>
+  <span class="trust-badge">Korea #1 Non-life insurer</span>
+</div>
+
+<div class="hero-strip">
+  <div class="hero-eyebrow">MERITZ FIRE &amp; MARINE INSURANCE</div>
+  <h1 class="hero-h">Build your own Korean insurance plan —<br><strong>in minutes, in English.</strong></h1>
+  <p class="hero-sub">Pick your coverages, see your price instantly. No agent required. No language barrier.</p>
+  <div class="step-pills">
+    <span class="pill active" onclick="goStep(1,this)">1 · Choose product</span>
+    <span class="pill" onclick="goStep(2,this)">2 · Customize plan</span>
+    <span class="pill" onclick="goStep(3,this)">3 · Review &amp; apply</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div id="step1">
+    <div class="step-heading">Step 1</div>
+    <div class="step-title">Choose a plan</div>
+    <div class="step-desc">Select the product that fits your situation. You'll customize coverages in the next step.</div>
+    <div class="product-grid">
+      <div class="prod-card sel" onclick="selectProd(this,'mbasket')">
+        <div class="sel-dot"></div>
+        <div class="prod-badge">Best for families</div>
+        <div class="prod-name">M-Basket 2604</div>
+        <div class="prod-desc">Major illness focus — brain, heart, cancer. Best for long-stay expats with families.</div>
+        <div class="prod-from">From ₩50,230 / mo</div>
+      </div>
+      <div class="prod-card" onclick="selectProd(this,'carefree')">
+        <div class="sel-dot"></div>
+        <div class="prod-badge">Most popular</div>
+        <div class="prod-name">Carefree Basic</div>
+        <div class="prod-desc">Essential health &amp; accident coverage. Ideal for working expats and students.</div>
+        <div class="prod-from">From ₩18,500 / mo</div>
+      </div>
+      <div class="prod-card" onclick="selectProd(this,'gold')">
+        <div class="sel-dot"></div>
+        <div class="prod-badge">Premium</div>
+        <div class="prod-name">Gold Care Plus</div>
+        <div class="prod-desc">Full-spectrum: dental, vision, rare disease. For professionals wanting maximum cover.</div>
+        <div class="prod-from">From ₩78,000 / mo</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="step2">
+    <div class="step-heading">Step 2 · DIY premium simulator</div>
+    <div class="step-title">Customize your coverages</div>
+    <div class="step-desc">Toggle items on or off — your monthly premium updates instantly. Data based on Meritz M-Basket 2604 proposal.</div>
+
+    <div class="sim-wrap">
+      <div class="sim-top">
+        <span class="sim-top-title">My coverage builder</span>
+        <span class="sim-top-meta">20yr payment · age 100 term · waiver included</span>
+      </div>
+      <div class="sim-cols">
+        <div class="sim-left">
+          <div class="profile-row">
+            <div class="field">
+              <label>Gender</label>
+              <select id="gender" onchange="calc()">
+                <option value="f">Female</option>
+                <option value="m">Male</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Age</label>
+              <input type="number" id="age" value="35" min="20" max="60" step="1" onchange="calc()" style="text-align:center">
+            </div>
+          </div>
+          <div class="cov-sec-title">Select coverages</div>
+          <div class="cov-list">
+            <div class="cov-row locked">
+              <div class="cov-info">
+                <div class="cov-name">Accidental disability (base)</div>
+                <div class="cov-note">Required — all plans</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt">₩12,500</span>
+                <label class="tog"><input type="checkbox" checked disabled><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+            <div class="cov-row">
+              <div class="cov-info">
+                <div class="cov-name">Major illness — brain + heart</div>
+                <div class="cov-note">Core coverage · recommended</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt" id="c1a">₩25,030</span>
+                <label class="tog"><input type="checkbox" id="t1" checked onchange="calc()"><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+            <div class="cov-row">
+              <div class="cov-info">
+                <div class="cov-name">Surgery benefit (types 1–5)</div>
+                <div class="cov-note">In/outpatient procedures</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt">₩12,700</span>
+                <label class="tog"><input type="checkbox" id="t2" checked onchange="calc()"><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+            <div class="cov-row">
+              <div class="cov-info">
+                <div class="cov-name">Cancer diagnosis</div>
+                <div class="cov-note">General + rare cancer types</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt">₩8,400</span>
+                <label class="tog"><input type="checkbox" id="t3" onchange="calc()"><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+            <div class="cov-row">
+              <div class="cov-info">
+                <div class="cov-name">Daily hospitalization</div>
+                <div class="cov-note">Cash per hospital day</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt">₩4,800</span>
+                <label class="tog"><input type="checkbox" id="t4" onchange="calc()"><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+            <div class="cov-row">
+              <div class="cov-info">
+                <div class="cov-name">Fracture / burn / misc</div>
+                <div class="cov-note">Everyday injury protection</div>
+              </div>
+              <div class="cov-meta">
+                <span class="cov-amt">₩5,500</span>
+                <label class="tog"><input type="checkbox" id="t5" onchange="calc()"><div class="tog-track"></div><div class="tog-knob"></div></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-right">
+          <div class="result-block">
+            <div class="result-lbl">Estimated monthly premium</div>
+            <div class="result-num" id="disp">50,230</div>
+            <div class="result-unit">KRW / month</div>
+          </div>
+
+          <div class="bk-title">Breakdown</div>
+          <div class="bk-rows" id="bk-rows">
+            <div class="bk-r"><span>Base coverage</span><span class="bk-val">₩12,500</span></div>
+            <div class="bk-r" id="bk1"><span>Major illness</span><span class="bk-val">₩25,030</span></div>
+            <div class="bk-r" id="bk2"><span>Surgery</span><span class="bk-val">₩12,700</span></div>
+            <div class="bk-r" id="bk3" style="display:none"><span>Cancer</span><span class="bk-val">₩8,400</span></div>
+            <div class="bk-r" id="bk4" style="display:none"><span>Hospitalization</span><span class="bk-val">₩4,800</span></div>
+            <div class="bk-r" id="bk5" style="display:none"><span>Fracture/burn</span><span class="bk-val">₩5,500</span></div>
+            <div class="bk-r total"><span>Total / month</span><span class="bk-val" id="bk-total">₩50,230</span></div>
+          </div>
+
+          <div class="chart-sec">
+            <div class="chart-lbl">Cancellation refund rate — 20yr no-refund type</div>
+            <div class="refund-bars" id="rbars"></div>
+            <div class="rb-x"><span>Now</span><span>5yr</span><span>10yr</span><span>15yr</span><span>20yr</span><span>25yr</span><span>30yr</span><span>100</span></div>
+            <div class="chart-note">0% cash value during payment period keeps your premium lower. Refund begins at year 20.</div>
+          </div>
+
+          <button class="apply-btn" onclick="sendPrompt('메리츠 Expat DIY 플랫폼에서 제 맞춤 플랜을 완성했습니다. 실제 가입 절차와 필요 서류를 영어로 안내해주세요.')">Get a formal quote ↗</button>
+          <div class="disclaimer">For female age 35 · Actual premium varies by age, gender, health status</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="step3" style="margin-top:28px">
+    <div class="step-heading">Step 3</div>
+    <div class="step-title">What you'll need to apply</div>
+    <div class="step-desc">Most Meritz products are open to ARC (Alien Registration Card) holders enrolled in Korean National Health Insurance.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:8px">
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Document 1</div>
+        <div style="font-size:13px;font-weight:500">Alien Registration Card</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px">ARC number required for all applications</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Document 2</div>
+        <div style="font-size:13px;font-weight:500">NHIS enrollment proof</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px">Korean National Health Insurance confirmation</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Document 3</div>
+        <div style="font-size:13px;font-weight:500">Korean bank account</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px">For monthly auto-debit payment setup</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Timeline</div>
+        <div style="font-size:13px;font-weight:500">~30 min online</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px">Full digital application, no agent visit needed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-sec">
+    <div class="step-heading" style="margin-bottom:6px">FAQ</div>
+    <div class="step-title" style="margin-bottom:14px">Common questions</div>
+    <div id="faq"></div>
+  </div>
+
+</div>
+
+<div class="bottom-bar">
+  Platform prototype — not a binding quote · Meritz Fire &amp; Marine Insurance Co., Ltd.<br>
+  Actual premiums vary by age, gender, and health status · © 2026 Meritz Expat-DIY
+</div>
+
+<script>
+const COSTS={base:12500,c1:25030,c2:12700,c3:8400,c4:4800,c5:5500};
+
+const FAQS=[
+  {q:"Can foreigners apply for Korean insurance?",a:"Yes. Most Meritz products are available to registered foreign residents holding an ARC (Alien Registration Card) and enrolled in Korean National Health Insurance (NHIS)."},
+  {q:"What does the '20yr no-refund type' mean?",a:"This plan has zero cash surrender value during the 20-year payment period — which is why the monthly premium is lower. After you've paid for 20 years, a partial refund becomes available if you cancel."},
+  {q:"How does the waiver-of-premium benefit work?",a:"If you're diagnosed with a covered major illness during the payment period, your future premium payments are waived — meaning you keep full coverage without paying more."},
+  {q:"How do I file a claim?",a:"Claims can be submitted online via the Meritz app or website. Upload your hospital receipt and diagnosis document. Most claims are processed within 3–7 business days."},
+  {q:"Can I add my spouse or children to the plan?",a:"Yes. Family members can be added as separate insured persons. Each family member has their own profile and premium based on age and gender."}
+];
+
+function buildFaq(){
+  const el=document.getElementById('faq');
+  el.innerHTML=FAQS.map((f,i)=>`<div class="faq-item"><div class="faq-q" onclick="tfaq(${i})"><span>${f.q}</span><span class="faq-icon" id="fi${i}">+</span></div><div class="faq-a" id="fa${i}">${f.a}</div></div>`).join('');
+}
+function tfaq(i){
+  const a=document.getElementById('fa'+i),ic=document.getElementById('fi'+i);
+  const o=a.classList.toggle('open');
+  ic.textContent=o?'−':'+';
+}
+
+function selectProd(el){
+  document.querySelectorAll('.prod-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function calc(){
+  const c1=document.getElementById('t1').checked;
+  const c2=document.getElementById('t2').checked;
+  const c3=document.getElementById('t3').checked;
+  const c4=document.getElementById('t4').checked;
+  const c5=document.getElementById('t5').checked;
+  const age=Math.max(20,Math.min(60,parseInt(document.getElementById('age').value)||35));
+  const gender=document.getElementById('gender').value;
+  const ageFactor=1+(age-35)*0.012;
+  const genderFactor=gender==='m'?1.08:1;
+  let base=Math.round(COSTS.base*ageFactor*genderFactor);
+  let total=base;
+  if(c1)total+=Math.round(COSTS.c1*ageFactor*genderFactor);
+  if(c2)total+=Math.round(COSTS.c2*ageFactor*genderFactor);
+  if(c3)total+=Math.round(COSTS.c3*ageFactor*genderFactor);
+  if(c4)total+=Math.round(COSTS.c4*ageFactor*genderFactor);
+  if(c5)total+=Math.round(COSTS.c5*ageFactor*genderFactor);
+
+  const disp=document.getElementById('disp');
+  const prev=parseInt(disp.textContent.replace(/,/g,''))||0;
+  animN(disp,prev,total,320);
+  document.getElementById('bk-total').textContent='₩'+total.toLocaleString('ko-KR');
+
+  const rows=[{id:'bk1',on:c1},{id:'bk2',on:c2},{id:'bk3',on:c3},{id:'bk4',on:c4},{id:'bk5',on:c5}];
+  rows.forEach(r=>{document.getElementById(r.id).style.display=r.on?'flex':'none';});
+
+  buildBars();
+}
+
+function animN(el,from,to,dur){
+  const s=performance.now();
+  function step(now){
+    const p=Math.min((now-s)/dur,1);
+    el.textContent=Math.round(from+(to-from)*p).toLocaleString('ko-KR');
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function buildBars(){
+  const vals=[0,0,0,0,55,47,38,6];
+  document.getElementById('rbars').innerHTML=vals.map(v=>`<div class="rb${v>0?' hot':''}" style="height:${Math.max(v,4)}%"></div>`).join('');
+}
+
+function goStep(n,el){
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const ids=['step1','step2','step3'];
+  const target=document.getElementById(ids[n-1]);
+  if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+buildFaq();
+buildBars();
+calc();
+</script>
